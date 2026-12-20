@@ -1,0 +1,38 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "AB Site Detector"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "description": "See what runs a website: CMS, WooCommerce, WordPress theme/plugins, analytics, payments, fonts, hosting and security headers.",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "AB Site Detector",
+  "options_page": "options.html",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms",
+    "notifications",
+    "contextMenus"
+  ],
+  "short_name": "AB Site Detector",
+  "version": "1.1.1"
+}

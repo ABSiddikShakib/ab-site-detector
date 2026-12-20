@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AB Site Detector — Tools & Settings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="options">
+<h1>AB Site Detector</h1>
+<p class="muted">Bulk-check prospect sites, compare competitors, save a prospect list, follow sites for tech changes, and manage settings. Scan data stays in your browser unless you send it to your own webhook or run a DNS lookup.</p>
+
+<section class="card">
+  <h2>Bulk URL check (prospect list)</h2>
+  <p class="muted">One URL per line, up to 50. Bulk mode reads each site's HTML + headers, so it finds slightly less than opening the site and clicking the extension.</p>
+  <textarea id="urls" placeholder="https://example-store.com&#10;https://another-site.com"></textarea>
+  <div class="row">
+    <button id="run" type="button">Check all</button>
+    <button id="csv" type="button">Export CSV</button>
+    <button id="save-prospects" type="button">Save results as prospects</button>
+    <input id="tech-filter" type="text" placeholder="Filter by technology, e.g. WooCommerce">
+    <span id="status" class="muted"></span>
+  </div>
+  <div id="bulk-results"></div>
+</section>
+
+<section class="card">
+  <h2>Prospects (your local lead list)</h2>
+  <p class="muted">Built only from sites you check yourself — no bought database. Track status and notes, then export.</p>
+  <div class="row">
+    <button id="prospects-csv" type="button">Export prospects CSV</button>
+    <span id="prospect-status" class="muted"></span>
+  </div>
+  <div id="prospects"></div>
+</section>
+
+<section class="card">
+  <h2>Compare two sites</h2>
+  <div class="row">
+    <input id="compare-a" type="url" placeholder="https://site-a.com" style="flex:1;min-width:220px">
+    <input id="compare-b" type="url" placeholder="https://site-b.com" style="flex:1;min-width:220px">
+    <button id="compare-run" type="button">Compare</button>
+    <span id="compare-status" class="muted"></span>
+  </div>
+  <div id="compare-results"></div>
+</section>
+
+<section class="card">
+  <h2>DNS & email-domain lookup</h2>
+  <p class="muted">Optional: sends only the domain you type to Cloudflare's public DNS-over-HTTPS resolver. Shows A / AAAA / MX / TXT / NS records, and whether an email domain can receive mail (MX present). This does not prove a mailbox exists.</p>
+  <div class="row">
+    <input id="dns-input" type="text" placeholder="example.com or name@example.com" style="flex:1;min-width:240px">
+    <button id="dns-run" type="button">Look up</button>
+    <span id="dns-status" class="muted"></span>
+  </div>
+  <div id="dns-results"></div>
+</section>
+
+<section class="card">
+  <h2>Followed sites (tech-change alerts)</h2>
+  <p class="muted">Checked automatically at your chosen interval while Chrome is running. You get a notification when a technology is added or removed.</p>
+  <div class="row"><button id="check-now" type="button">Check followed now</button><span id="follow-status" class="muted"></span></div>
+  <div id="followed"></div>
+</section>
+
+<section class="card">
+  <h2>Technology rule browser</h2>
+  <p class="muted" id="rule-count"></p>
+  <input id="rule-filter" type="search" placeholder="Search detectable technologies…">
+  <div id="rules"></div>
+</section>
+
+<section class="card">
+  <h2>Settings</h2>
+  <label class="field">Follow-check interval
+    <select id="set-interval">
+      <option value="1">Every 1 hour</option>
+      <option value="6">Every 6 hours</option>
+      <option value="12">Every 12 hours</option>
+      <option value="24">Every 24 hours</option>
+    </select>
+  </label>
+  <label class="field">Minimum confidence shown in popup (%)
+    <input id="set-confidence" type="number" min="0" max="100" step="5">
+  </label>
+  <label class="field">Webhook URL (n8n / Make / Zapier — optional, for sending a scan from the popup)
+    <input id="set-webhook" type="url" placeholder="https://your-webhook.example.com/...">
+  </label>
+  <label class="field"><input id="set-notifications" type="checkbox" style="display:inline;width:auto"> Tech-change notifications</label>
+  <div class="row"><button id="save-settings" type="button">Save settings</button><span id="settings-status" class="muted"></span></div>
+</section>
+
+<section class="card">
+  <h2>Scan history</h2>
+  <div class="row"><button id="clear-history" type="button">Clear history</button></div>
+  <div id="history"></div>
+</section>
+
+<script src="detector.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

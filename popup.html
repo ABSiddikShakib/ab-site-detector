@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AB Site Detector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+<header>
+  <div class="brand"><span class="logo">AB</span>
+    <div><strong>Site Detector</strong><small id="domain">Scanning…</small></div>
+  </div>
+  <span id="count" class="pill"></span>
+</header>
+<div class="toolbar">
+  <input id="filter" type="search" placeholder="Filter technologies…">
+</div>
+<div class="actions">
+  <button id="rescan" type="button">↻ Rescan</button>
+  <button id="follow" type="button">♥ Follow site</button>
+  <button id="copy" type="button">Copy</button>
+  <button id="export" type="button">Export JSON</button>
+  <button id="report" type="button">Report / Print</button>
+  <button id="webhook" type="button" style="display:none">Send to webhook</button>
+  <button id="bulk" type="button">Bulk / Compare / Settings</button>
+</div>
+<main id="results"><p class="muted">Reading this page…</p></main>
+<footer>Detection uses public page signals only. Always verify before pitching a client.</footer>
+<script src="detector.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
